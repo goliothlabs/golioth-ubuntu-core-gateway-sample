@@ -64,3 +64,7 @@ snap logs golioth-gateway
 ```
 
 Then configure `golioth-gateway` for your Golioth project (see that snap's documentation, e.g. `snap get golioth-gateway`).
+
+## License
+
+Apache License 2.0 – see [LICENSE](LICENSE).
