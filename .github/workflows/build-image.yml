@@ -1,0 +1,92 @@
+name: Build Ubuntu Core image
+
+# - Pull requests / pushes to main: build the image and upload it as a
+#   workflow artifact (short-lived, requires GitHub login to download).
+# - Tags matching v*: build the image and publish it as a GitHub Release
+#   asset (permanent, public download link).
+# - workflow_dispatch: manual build (artifact only).
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths-ignore: ["**.md"]
+  pull_request:
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.model }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Add an entry here for each new model assertion.
+        # `snaps` lists the optional snaps from the model to include.
+        include:
+          - model: golioth-pi-gateway-core26
+            snaps: console-conf golioth-gateway
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ubuntu-image
+        run: sudo snap install ubuntu-image --classic
+
+      - name: Build image
+        run: |
+          snap_args=""
+          for s in ${{ matrix.snaps }}; do snap_args="$snap_args --snap $s"; done
+          # ubuntu-image needs root to build partitions/filesystems.
+          sudo ubuntu-image snap "${{ matrix.model }}.model" $snap_args -O out/
+          sudo chown -R "$(id -u):$(id -g)" out/
+          ls -lh out/
+
+      - name: Rename and compress
+        id: package
+        run: |
+          img=$(find out -maxdepth 1 -name '*.img' | head -n1)
+          if [ -z "$img" ]; then echo "No .img produced" >&2; exit 1; fi
+          name="${{ matrix.model }}"
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            name="${name}-${GITHUB_REF_NAME}"
+          fi
+          mkdir -p dist
+          mv "$img" "dist/${name}.img"
+          xz -T0 -6 -v "dist/${name}.img"
+          (cd dist && sha256sum "${name}.img.xz" > "${name}.img.xz.sha256")
+          ls -lh dist/
+          echo "name=${name}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.package.outputs.name }}
+          path: dist/
+          compression-level: 0 # already xz-compressed
+          retention-days: 14
+
+  release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -lh dist/
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes
