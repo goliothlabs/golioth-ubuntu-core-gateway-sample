@@ -31,24 +31,24 @@ snaps:
     default-channel: 26/stable
     id: ASctKBEHzVt3f1pbZLoekCvcigRjtuqw
     name: console-conf
-    presence: optional
+    presence: required
     type: app
   -
     default-channel: latest/stable
     id: 2roUJc2eEhH64Cd0Nl5vX1ctoWjfczjS
     name: golioth-gateway
-    presence: optional
+    presence: required
     type: app
-timestamp: 2026-11-19T13:01:28Z
+timestamp: 2026-11-20T12:50:39Z
 sign-key-sha3-384: OlwV6FrwpgopLSZZJi5gYgkIBSlCruB07nuffSZK2sYzpBZlIoLfJOvPn5SnnaSg
 
-AcLBcwQAAQoAHRYhBHJAGShWxhHUMm3ZEglTLh2wwGLoBQJq/vMpAAoJEAlTLh2wwGLoXhwP/0Ff
-Tp1XiCc8cfteVwJT+PxfteKFzo7vpAux0upMJxr37FEGCdTAHs5+4sv0OpzmtgnHZlMQBad0A96i
-sUj3GHgYiA6DkTvTDi58Bfluo7sZzU+fCU5ArXORNjvuSB5uYiVwKT5CdYpAm8sYTEYMDonK69Ud
-nk593EaEmov++6oc5em0dAFMJ7k1+WugCKBP9qEdvtPDt8R8B7wJmf6B/LrsuvlU8H4FKdRF9SG5
-qzgpqiDFYYXZkL5ai1AzypST6+eoseTP4eX3TznBE+7KyMS7bw0M+w0aTyUgyW5vlNImpkI/wy5v
-kLQtB+zYAt3RXr3S7w3tvqKMOYdMz8lB3br64fHvIWnQ/LRUPxJnt5ZXCLndTxK4X32hNxAndhxZ
-ejIqtVGzxuMnYT+J1IcXot/my+3jveU2u/iF4S6z4WosAnNvXIi1TYnU3m/zoE0s8Fy5o6GWBf9V
-YEtQusZjrJW68/TgZXzC1VmpMHvcFyqK91jR1UuSsiEW+2CbbKbIzktjd8nWlAQeF/w0Cbg0Sowa
-wxhM5Z3N0QH57KrX4g3Jt6GabsWCGST/Ti0KmOkI8Z/jSMSJGhqNSGY1EQ8bftV/R5Dg2gc+TvaC
-IN+mPv3szq5CSC6bPsP9vNeYbMoYr3xHH8FzCBBwjo0Zd+LBVNSZyKVDvC6zalIZ5omgwC8F
+AcLBcwQAAQoAHRYhBHJAGShWxhHUMm3ZEglTLh2wwGLoBQJrAEIfAAoJEAlTLh2wwGLodLgP/i8f
+rP8nQXgBN2Rrs+MQgaZRJz+fLKo4kMj/pHX0WrE2amL6+J1PqV9S04XBrIBbSI/jrRJr+J1Sxm4I
+dp1GaLtBC8AO323VGXYa3e4z56CqMkfV3p7bPLxK1Chvr8t9/bUk7ouT3/ZPg+rLRJuPrOVbVbrz
+TzgeNw5xyLbXGVKwtPO9I8AdRibK+xr+G7tw9WnUJT/7jRE2LpvHxGX6VEHYW36Bc6gNi0Mtb1gA
+nL9mV9ItXKQcleuXn8bgz7gYZrryR4DmZrN/b7NVQEOMimgTjFzcrVxYV8Y+2VS2dcrUInaQizry
+uVtVHdJFL9P/WQBNlni7ZvRETKQ7EnasfDkTCofUMrTladCp0+W6+euVi99jBqPT9Cdy/Mp124/B
+OlMuTgQesAxcN1sDsQA6u0fUd1tT8zcOKfAAkOjj1I3LcCJvUhyXgmXbO3EQmLW2vZf0Ib7DTtc/
+EzRYUlQ3YyCbGBTEDBrcJZZ1bqQ0dAC6nJ0u5a2Ibozi+dxAsTPnj1e1vEOay/3k4Z6TigimTRhZ
+vTtCPeMSYK9sg+WKsTV4xm6F55UomktTAmXpDNsqcYbAzC1aL+SvJIT6Y31SenKc0/qf+qvWDCvp
+SJ/fO9gVrH02bSfp78MfKV+xAR9f9uGOUbrdlc2S84mOdGM8HrRPvfDcoI7N9/JrvfPJZGlo

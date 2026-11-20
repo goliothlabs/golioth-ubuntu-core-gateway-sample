@@ -2,7 +2,7 @@
 
 Builds an Ubuntu Core 26 (`arm64`) image for Raspberry Pi from the signed model assertion [`golioth-pi-gateway-core26.model`](http://golioth-pi-gateway-core26.model).
 
-The model includes `snapd`, `core26`, `pi-kernel` (26/stable), `pi` gadget (26/stable), and two **optional** snaps: `console-conf` and `golioth-gateway`. Optional snaps are only included if requested with `--snap`.
+The model includes `snapd`, `core26`, `pi-kernel` (26/stable), `pi` gadget (26/stable), and two feature snaps: `console-conf` and `golioth-gateway`. 
 
 ## Prebuilt images
 
@@ -23,8 +23,6 @@ sudo snap install ubuntu-image --classic
 
 ```sh
 ubuntu-image snap golioth-pi-gateway-core26.model \
-  --snap console-conf \
-  --snap golioth-gateway \
   -O out/
 ```
 
